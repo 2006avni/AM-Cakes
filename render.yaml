@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: am-cakes
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@gmail.com
+      - key: ADMIN_PASSWORD
+        value: admin@123
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        value: rzp_test_placeholder_key_id
+      - key: RAZORPAY_KEY_SECRET
+        value: rzp_test_placeholder_key_secret
+      - key: BASE_URL
+        sync: false

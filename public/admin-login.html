@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login | AM Cakes</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="min-h-screen bg-[#F7EFE8] flex items-center justify-center p-4">
+  <div class="max-w-md w-full bg-white border border-[#EFE2D8] rounded-3xl p-8 shadow-lg">
+    <div class="text-center mb-6">
+      <img src="/images/logo.svg" alt="AM Cakes" class="h-14 mx-auto mb-3"/>
+      <h1 class="font-serif-display text-2xl font-bold text-[#3E2312]">Admin Portal</h1>
+      <p class="text-xs text-[#7C665B] mt-1">Authorized AM Cakes Administrators Only</p>
+    </div>
+    <form id="admin-login-form" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold mb-1">Admin Email</label>
+        <input id="adm-email" type="email" required placeholder="admin@gmail.com" class="w-full border border-[#E6D6CC] rounded-xl px-4 py-3 text-sm"/>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold mb-1">Password</label>
+        <input id="adm-password" type="password" required placeholder="••••••••" class="w-full border border-[#E6D6CC] rounded-xl px-4 py-3 text-sm"/>
+      </div>
+      <button type="submit" class="w-full btn-primary py-3.5 rounded-xl font-semibold text-sm">Sign In to Dashboard</button>
+    </form>
+    <div class="text-center mt-6">
+      <a href="/index.html" class="text-xs text-[#A66A62] hover:underline">&larr; Back to Storefront</a>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

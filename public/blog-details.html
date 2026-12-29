@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Article | AM Cakes</title>
+  <meta name="description" content="Read our detailed celebration cake guide at AM Cakes."/>
+  <link rel="canonical" href="/blog-details.html"/>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+  <header id="am-header"></header>
+  <main id="blog-article-container" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="h-80 rounded-3xl skeleton"></div>
+  </main>
+  <div id="am-footer"></div>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || '1';
+      const container = document.getElementById('blog-article-container');
+      try {
+        const { blog, relatedCakes } = await AM.api(`/api/blogs/${encodeURIComponent(slug)}`);
+        document.title = `${blog.title} | AM Cakes Blog`;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', blog.meta_description);
+
+        const ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: blog.title,
+          description: blog.meta_description,
+          image: blog.featured_image,
+          author: { '@type': 'Person', name: blog.author },
+          publisher: { '@type': 'Organization', name: 'AM Cakes' }
+        });
+        document.head.appendChild(ld);
+
+        const shareUrl = encodeURIComponent(window.location.href);
+        const shareTitle = encodeURIComponent(blog.title);
+
+        container.innerHTML = `
+          <nav class="text-xs text-[#7C665B] mb-6">
+            <a href="/index.html" class="hover:text-[#3E2312]">Home</a> /
+            <a href="/blog.html" class="hover:text-[#3E2312]">Blog</a> /
+            <span class="text-[#3E2312] font-semibold">${blog.title}</span>
+          </nav>
+
+          <article class="bg-white border border-[#EFE2D8] rounded-3xl overflow-hidden shadow-sm">
+            <img src="${blog.featured_image}" alt="${blog.title}" onerror="AM.imgFallback(this)" class="w-full h-80 sm:h-96 object-cover"/>
+            <div class="p-6 sm:p-10">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[#7C665B] mb-3">
+                <span>By <strong class="text-[#3E2312]">${blog.author}</strong></span>
+                <span>${new Date(blog.created_at).toLocaleDateString('en-IN', { dateStyle: 'long' })}</span>
+              </div>
+              <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-[#3E2312] leading-tight">${blog.title}</h1>
+
+              <div class="prose-cake mt-8">${blog.content}</div>
+
+              <div class="mt-10 pt-6 border-t border-[#EFE2D8] flex flex-wrap items-center justify-between gap-4">
+                <span class="text-xs font-semibold text-[#3E2312]">Share this article:</span>
+                <div class="flex gap-2">
+                  <a href="https://api.whatsapp.com/send?text=${shareTitle}%20${shareUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</a>
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=${shareUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-semibold"><i class="fa-brands fa-facebook-f mr-1"></i>Facebook</a>
+                  <a href="https://twitter.com/intent/tweet?text=${shareTitle}&url=${shareUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-stone-800 text-white text-xs font-semibold"><i class="fa-brands fa-x-twitter mr-1"></i>Share</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          ${relatedCakes.length ? `
+            <section class="mt-14">
+              <h2 class="font-serif-display text-2xl font-bold text-[#3E2312] mb-6">Recommended Cakes From This Guide</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${relatedCakes.map(c => AM.renderCakeCard(c)).join('')}
+              </div>
+            </section>` : ''}
+        `;
+      } catch (err) {
+        container.innerHTML = `<p class="text-center py-16 text-rose-600">Article not found.</p>`;
+      }
+    });
+  </script>
+</body>
+</html>

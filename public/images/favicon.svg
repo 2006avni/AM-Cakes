@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B4B8"/>
+      <stop offset="100%" stop-color="#9A5B53"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#FFF7F2" stroke="url(#rg)" stroke-width="3"/>
+  <path d="M32 8 C34.5 11.5, 35 14, 32 16 C29 14, 29.5 11.5, 32 8 Z" fill="#F59E0B"/>
+  <rect x="30.5" y="16" width="3" height="6" rx="1" fill="url(#rg)"/>
+  <rect x="19" y="22" width="26" height="10" rx="3" fill="#4A2C18"/>
+  <path d="M19 25 Q23 29 27 25 T36 25 T45 25 L45 22 L19 22 Z" fill="#FFFDF9"/>
+  <rect x="13" y="32" width="38" height="15" rx="4" fill="#3E2312"/>
+  <path d="M13 35 Q17.5 40 22 35 T32 35 T42 35 T51 35 L51 32 L13 32 Z" fill="#F4C2C2"/>
+  <rect x="9" y="47" width="46" height="4" rx="2" fill="url(#rg)"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="10.5" fill="#FFFDF9">AM</text>
+</svg>

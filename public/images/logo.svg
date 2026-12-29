@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" width="220" height="64" role="img" aria-label="AM Cakes Logo">
+  <defs>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8B4B8"/>
+      <stop offset="50%" stop-color="#C98A82"/>
+      <stop offset="100%" stop-color="#9A5B53"/>
+    </linearGradient>
+    <linearGradient id="chocoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C3A21"/>
+      <stop offset="100%" stop-color="#3E2312"/>
+    </linearGradient>
+    <linearGradient id="creamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="100%" stop-color="#F7E6DC"/>
+    </linearGradient>
+  </defs>
+  <!-- Cake Icon Badge -->
+  <circle cx="32" cy="32" r="28" fill="#FFF7F2" stroke="url(#roseGold)" stroke-width="2.2"/>
+  <!-- Candle & Flame -->
+  <path d="M32 9 C34 12, 34.5 14.5, 32 16 C29.5 14.5, 30 12, 32 9 Z" fill="#F59E0B"/>
+  <rect x="30.5" y="16" width="3" height="6" rx="1" fill="url(#roseGold)"/>
+  <!-- Top Cake Tier -->
+  <rect x="20" y="22" width="24" height="10" rx="3" fill="url(#chocoGrad)"/>
+  <path d="M20 25 Q24 29 28 25 T36 25 T44 25 L44 22 L20 22 Z" fill="url(#creamGrad)"/>
+  <!-- Bottom Cake Tier -->
+  <rect x="14" y="32" width="36" height="14" rx="4" fill="url(#chocoGrad)"/>
+  <path d="M14 35 Q18.5 40 23 35 T32 35 T41 35 T50 35 L50 32 L14 32 Z" fill="#F4C2C2"/>
+  <!-- Cake Plate -->
+  <rect x="10" y="46" width="44" height="3.5" rx="1.75" fill="url(#roseGold)"/>
+  <!-- Monogram AM on Cake -->
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, 'Playfair Display', serif" font-weight="700" font-size="9.5" fill="#FFFDF9" letter-spacing="0.8">AM</text>
+  <!-- Brand Typography -->
+  <text x="70" y="31" font-family="Georgia, 'Playfair Display', serif" font-weight="700" font-size="22" fill="#3E2312" letter-spacing="0.5">AM <tspan fill="url(#roseGold)">Cakes</tspan></text>
+  <text x="71" y="45" font-family="'Poppins', sans-serif" font-weight="500" font-size="8.2" fill="#8C6258" letter-spacing="1.6">ARTISAN BAKERY</text>
+</svg>

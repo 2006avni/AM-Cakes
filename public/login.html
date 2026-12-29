@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login | AM Cakes</title>
+  <meta name="description" content="Sign in to your AM Cakes account to order handcrafted cakes, apply coupons, and track your deliveries."/>
+  <link rel="canonical" href="/login.html"/>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="am-header"></header>
+  <main class="flex-1 flex items-center justify-center px-4 py-14">
+    <div class="max-w-md w-full bg-white border border-[#EFE2D8] rounded-3xl p-8 shadow-sm">
+      <div class="text-center mb-6">
+        <img src="/images/logo.svg" alt="AM Cakes" class="h-14 mx-auto mb-3"/>
+        <h1 class="font-serif-display text-2xl font-bold text-[#3E2312]">Welcome Back</h1>
+        <p class="text-xs text-[#7C665B] mt-1">Sign in to continue your sweet celebration</p>
+      </div>
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-[#3E2312] mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="w-full border border-[#E6D6CC] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#C98A82]"/>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-[#3E2312] mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full border border-[#E6D6CC] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#C98A82]"/>
+        </div>
+        <button type="submit" class="w-full btn-primary py-3.5 rounded-xl font-semibold text-sm">Sign In</button>
+      </form>
+      <p class="text-center text-xs text-[#7C665B] mt-6">
+        New to AM Cakes? <a href="/register.html" class="text-[#A66A62] font-semibold hover:underline">Create an account</a>
+      </p>
+    </div>
+  </main>
+  <div id="am-footer"></div>
+  <script src="/js/main.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

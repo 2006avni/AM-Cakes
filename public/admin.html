@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard | AM Cakes</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="bg-[#F7EFE8] min-h-screen">
+  <div id="admin-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Top Bar -->
+    <div class="bg-white border border-[#EFE2D8] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 mb-6 shadow-sm">
+      <div class="flex items-center gap-4">
+        <img src="/images/logo.svg" alt="AM Cakes" class="h-10"/>
+        <div>
+          <h1 class="font-serif-display text-xl font-bold text-[#3E2312]">Admin Dashboard</h1>
+          <p id="admin-name" class="text-xs text-[#7C665B]">Loading...</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/index.html" target="_blank" class="text-xs font-semibold border border-[#E6D6CC] px-4 py-2 rounded-xl hover:bg-[#F7EFE8]">View Store</a>
+        <button onclick="adminLogout()" class="btn-primary text-xs font-semibold px-4 py-2 rounded-xl">Logout</button>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Total Users</p><p id="stat-users" class="text-2xl font-bold text-[#3E2312] mt-1">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Total Cakes</p><p id="stat-cakes" class="text-2xl font-bold text-[#3E2312] mt-1">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Total Orders</p><p id="stat-orders" class="text-2xl font-bold text-[#3E2312] mt-1">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Total Revenue</p><p id="stat-revenue" class="text-2xl font-bold text-emerald-700 mt-1">₹0</p></div>
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Pending Orders</p><p id="stat-pending" class="text-2xl font-bold text-amber-600 mt-1">0</p></div>
+      <div class="bg-white p-4 rounded-2xl border border-[#EFE2D8]"><p class="text-xs text-[#7C665B]">Completed</p><p id="stat-completed" class="text-2xl font-bold text-sky-700 mt-1">0</p></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex flex-wrap gap-2 mb-6">
+      <button data-tab="overview" onclick="switchAdminTab('overview')" class="admin-tab-btn bg-[#3E2312] text-white text-xs font-semibold px-4 py-2.5 rounded-xl">Overview</button>
+      <button data-tab="cakes" onclick="switchAdminTab('cakes')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Manage Cakes</button>
+      <button data-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Manage Orders</button>
+      <button data-tab="users" onclick="switchAdminTab('users')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Manage Users</button>
+      <button data-tab="blogs" onclick="switchAdminTab('blogs')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Manage Blogs</button>
+      <button data-tab="coupons" onclick="switchAdminTab('coupons')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Coupons</button>
+      <button data-tab="messages" onclick="switchAdminTab('messages')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Messages</button>
+      <button data-tab="security" onclick="switchAdminTab('security')" class="admin-tab-btn bg-white text-[#3E2312] text-xs font-semibold px-4 py-2.5 rounded-xl">Settings</button>
+    </div>
+
+    <!-- Overview -->
+    <div id="tab-overview" class="admin-tab-panel bg-white rounded-2xl p-6 border border-[#EFE2D8]">
+      <h2 class="font-serif-display text-xl font-bold text-[#3E2312] mb-4">Recent Orders</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Order ID</th><th class="pb-2">Customer</th><th class="pb-2">Total</th><th class="pb-2">Status</th><th class="pb-2">Delivery</th></tr></thead>
+          <tbody id="recent-orders-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Manage Cakes -->
+    <div id="tab-cakes" class="admin-tab-panel hidden space-y-6">
+      <form onsubmit="submitNewCake(event)" class="bg-white rounded-2xl p-6 border border-[#EFE2D8] grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <h2 class="sm:col-span-3 font-serif-display text-xl font-bold text-[#3E2312]">Add New Cake</h2>
+        <input name="name" required placeholder="Cake Name" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <select id="cake-cat-select" name="category_id" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"></select>
+        <input name="price" type="number" required placeholder="Price (INR)" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <input name="short_description" placeholder="Short description" class="sm:col-span-2 border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <input name="image" type="file" accept="image/*" class="border border-[#E6D6CC] rounded-xl px-3 py-1.5 text-xs"/>
+        <button type="submit" class="btn-primary py-2.5 px-6 rounded-xl text-sm font-semibold sm:w-max">Add Cake</button>
+      </form>
+      <div class="bg-white rounded-2xl p-6 border border-[#EFE2D8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Cake</th><th class="pb-2">Category</th><th class="pb-2">Price</th><th class="pb-2">Status</th><th class="pb-2 text-right">Actions</th></tr></thead>
+          <tbody id="admin-cakes-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Manage Orders -->
+    <div id="tab-orders" class="admin-tab-panel hidden bg-white rounded-2xl p-6 border border-[#EFE2D8] overflow-x-auto">
+      <h2 class="font-serif-display text-xl font-bold text-[#3E2312] mb-4">All Orders</h2>
+      <table class="w-full text-left">
+        <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Order</th><th class="pb-2">Customer</th><th class="pb-2">Payment</th><th class="pb-2">Update Status</th></tr></thead>
+        <tbody id="admin-orders-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Manage Users -->
+    <div id="tab-users" class="admin-tab-panel hidden bg-white rounded-2xl p-6 border border-[#EFE2D8] space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <h2 class="font-serif-display text-xl font-bold text-[#3E2312]">Registered Customers</h2>
+        <input type="text" placeholder="Search users..." oninput="loadAdminUsers(this.value)" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Name</th><th class="pb-2">Email</th><th class="pb-2">Phone</th><th class="pb-2">Status</th><th class="pb-2 text-right">Action</th></tr></thead>
+          <tbody id="admin-users-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Manage Blogs -->
+    <div id="tab-blogs" class="admin-tab-panel hidden space-y-6">
+      <form onsubmit="submitNewBlog(event)" class="bg-white rounded-2xl p-6 border border-[#EFE2D8] space-y-3">
+        <h2 class="font-serif-display text-xl font-bold text-[#3E2312]">Create Blog Post</h2>
+        <input id="blog-title" required placeholder="SEO Blog Title" class="w-full border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="blog-meta" placeholder="Meta Description" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+          <input id="blog-keywords" placeholder="Keywords (comma separated)" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        </div>
+        <input id="blog-excerpt" placeholder="Short Excerpt" class="w-full border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <textarea id="blog-content" rows="4" required placeholder="HTML or text article content..." class="w-full border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"></textarea>
+        <button type="submit" class="btn-primary py-2.5 px-6 rounded-xl text-sm font-semibold">Publish Blog</button>
+      </form>
+      <div class="bg-white rounded-2xl p-6 border border-[#EFE2D8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Title</th><th class="pb-2">Status</th><th class="pb-2 text-right">Actions</th></tr></thead>
+          <tbody id="admin-blogs-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Manage Coupons -->
+    <div id="tab-coupons" class="admin-tab-panel hidden space-y-6">
+      <form onsubmit="submitNewCoupon(event)" class="bg-white rounded-2xl p-6 border border-[#EFE2D8] grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
+        <input id="cp-code" required placeholder="CODE (e.g. FEST25)" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm uppercase"/>
+        <input id="cp-pct" type="number" required placeholder="Discount %" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <input id="cp-max" type="number" value="500" placeholder="Max Discount ₹" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <input id="cp-min" type="number" value="499" placeholder="Min Order ₹" class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <input id="cp-exp" type="date" required class="border border-[#E6D6CC] rounded-xl px-3 py-2 text-sm"/>
+        <button type="submit" class="btn-primary py-2.5 px-5 rounded-xl text-sm font-semibold sm:col-span-5 sm:w-max">Create Coupon</button>
+      </form>
+      <div class="bg-white rounded-2xl p-6 border border-[#EFE2D8] overflow-x-auto">
+        <table class="w-full text-left">
+          <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Code</th><th class="pb-2">Discount</th><th class="pb-2">Expiry</th><th class="pb-2">Status</th><th class="pb-2 text-right">Actions</th></tr></thead>
+          <tbody id="admin-coupons-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Contact Messages -->
+    <div id="tab-messages" class="admin-tab-panel hidden bg-white rounded-2xl p-6 border border-[#EFE2D8] overflow-x-auto">
+      <h2 class="font-serif-display text-xl font-bold text-[#3E2312] mb-4">Customer Enquiries</h2>
+      <table class="w-full text-left">
+        <thead><tr class="text-xs text-[#7C665B] border-b"><th class="pb-2">Sender</th><th class="pb-2">Subject</th><th class="pb-2">Message</th></tr></thead>
+        <tbody id="admin-messages-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Security Settings -->
+    <div id="tab-security" class="admin-tab-panel hidden bg-white rounded-2xl p-6 border border-[#EFE2D8] max-w-md">
+      <h2 class="font-serif-display text-xl font-bold text-[#3E2312] mb-4">Change Admin Password</h2>
+      <form onsubmit="changeAdminPassword(event)" class="space-y-3">
+        <input id="adm-curr-pw" type="password" required placeholder="Current Password" class="w-full border border-[#E6D6CC] rounded-xl px-3 py-2.5 text-sm"/>
+        <input id="adm-new-pw" type="password" required minlength="6" placeholder="New Password (min 6 chars)" class="w-full border border-[#E6D6CC] rounded-xl px-3 py-2.5 text-sm"/>
+        <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm font-semibold">Update Password</button>
+      </form>
+    </div>
+  </div>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

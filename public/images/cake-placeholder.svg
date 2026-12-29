@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#F7ECE4"/>
+  <circle cx="200" cy="150" r="95" fill="#FFFDF9" stroke="#C98A82" stroke-width="3"/>
+  <path d="M200 65 C208 77, 210 85, 200 92 C190 85, 192 77, 200 65 Z" fill="#F59E0B"/>
+  <rect x="195" y="92" width="10" height="18" rx="3" fill="#C98A82"/>
+  <rect x="150" y="110" width="100" height="34" rx="8" fill="#4A2C18"/>
+  <path d="M150 120 Q166 134 183 120 T216 120 T250 120 L250 110 L150 110 Z" fill="#FFFDF9"/>
+  <rect x="125" y="144" width="150" height="48" rx="10" fill="#3E2312"/>
+  <path d="M125 154 Q144 170 162 154 T200 154 T238 154 T275 154 L275 144 L125 144 Z" fill="#F4C2C2"/>
+  <rect x="108" y="192" width="184" height="10" rx="5" fill="#C98A82"/>
+  <text x="200" y="176" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#FFFDF9">AM Cakes</text>
+</svg>

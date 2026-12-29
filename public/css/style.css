@@ -1,0 +1,186 @@
+:root {
+  --cream: #FFFDF9;
+  --beige: #F7EFE8;
+  --soft-pink: #F9E2E2;
+  --pink-accent: #E8B4B8;
+  --rose-gold: #C98A82;
+  --rose-gold-dark: #A66A62;
+  --choco: #3E2312;
+  --choco-light: #5C3A21;
+  --muted: #7C665B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--cream);
+  color: var(--choco);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--beige);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rose-gold);
+  border-radius: 9999px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.65s ease-out both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cake Card Hover & Image Zoom */
+.cake-card {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+  background: #ffffff;
+  border: 1px solid #f0e3da;
+}
+.cake-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px -12px rgba(62, 35, 18, 0.14);
+}
+.cake-card .cake-img-wrap {
+  overflow: hidden;
+}
+.cake-card .cake-img-wrap img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cake-card:hover .cake-img-wrap img {
+  transform: scale(1.08);
+}
+
+/* Animated Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--choco) 0%, var(--choco-light) 100%);
+  color: #FFFDF9;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 18px -6px rgba(62, 35, 18, 0.45);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(62, 35, 18, 0.55);
+  background: linear-gradient(135deg, var(--rose-gold-dark) 0%, var(--choco) 100%);
+}
+.btn-rose {
+  background: linear-gradient(135deg, var(--rose-gold) 0%, var(--rose-gold-dark) 100%);
+  color: #FFFDF9;
+  transition: all 0.28s ease;
+  box-shadow: 0 6px 18px -6px rgba(166, 106, 98, 0.45);
+}
+.btn-rose:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -6px rgba(166, 106, 98, 0.55);
+}
+
+/* Skeleton Loader */
+.skeleton {
+  background: linear-gradient(90deg, #f3e8e0 25%, #faf3ee 50%, #f3e8e0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Toast Notification */
+#am-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+.am-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--choco);
+  color: #FFFDF9;
+  box-shadow: 0 14px 30px rgba(62, 35, 18, 0.25);
+  font-size: 0.9rem;
+  animation: fadeInUp 0.3s ease-out;
+}
+.am-toast.success { border-left: 4px solid #34D399; }
+.am-toast.error { border-left: 4px solid #F87171; }
+.am-toast.info { border-left: 4px solid var(--pink-accent); }
+
+/* Cart Pulse */
+@keyframes cartBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+.cart-bounce {
+  animation: cartBounce 0.4s ease;
+}
+
+/* Page Loader */
+#am-page-loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 253, 249, 0.92);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+#am-page-loader.hidden-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Blog Content Styling */
+.prose-cake h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--choco);
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+.prose-cake p {
+  color: #4A372D;
+  line-height: 1.8;
+  margin-bottom: 1.1rem;
+}
+.prose-cake a {
+  color: var(--rose-gold-dark);
+  text-decoration: underline;
+  font-weight: 500;
+}
